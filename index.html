@@ -1,263 +1,278 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HOTLINE VISUAL SUITES – Video Portfolio</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #0d0d0d;
-      color: #f2f2f2;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
-      padding: 2rem 5%;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4rem;
-    }
-    .logo {
-      font-weight: 700;
-      font-size: 1.2rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-    nav a {
-      color: #aaaaaa;
-      text-decoration: none;
-      margin-left: 1.5rem;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-    }
-    nav a:hover { color: #ffffff; }
-    .hero-statement {
-      font-size: clamp(1.5rem, 3vw, 2.4rem);
-      font-weight: 500;
-      max-width: 750px;
-      margin-bottom: 2.5rem;
-      color: #ffffff;
-    }
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 2rem;
-    }
-    .filter-btn {
-      background: transparent;
-      border: 1px solid #333333;
-      color: #aaaaaa;
-      padding: 0.4rem 1rem;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      transition: all 0.2s;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      background: #ffffff;
-      color: #0d0d0d;
-      border-color: #ffffff;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 2rem;
-      align-items: start;
-    }
-    .card { cursor: pointer; transition: transform 0.25s ease; }
-    .card:hover { transform: translateY(-4px); }
-    .card.hidden { display: none; }
-    .thumb-wrap {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #1a1a1a;
-      overflow: hidden;
-      border-radius: 4px;
-      margin-bottom: 0.75rem;
-    }
-    .thumb-wrap.vertical { aspect-ratio: 9 / 16; max-height: 480px; }
-    .thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: opacity 0.25s;
-    }
-    .card:hover .thumb-wrap img { opacity: 0.85; }
-    .card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.2rem; }
-    .card p { font-size: 0.85rem; color: #888888; }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HOTLINE VISUAL SUITES - Video Portfolio</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+background: #0d0d0d;
+color: #f2f2f2;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+line-height: 1.5;
+padding: 2rem 5%;
+}
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 4rem;
+}
+.logo {
+font-weight: 700;
+font-size: 1.2rem;
+letter-spacing: 1.5px;
+text-transform: uppercase;
+}
+nav a {
+color: #aaaaaa;
+text-decoration: none;
+margin-left: 1.5rem;
+font-size: 0.95rem;
+transition: color 0.2s;
+}
+nav a:hover { color: #ffffff; }
+.hero-statement {
+font-size: clamp(1.5rem, 3vw, 2.4rem);
+font-weight: 500;
+max-width: 750px;
+margin-bottom: 2.5rem;
+color: #ffffff;
+}
+.filters {
+display: flex;
+flex-wrap: wrap;
+gap: 0.75rem;
+margin-bottom: 2rem;
+}
+.filter-btn {
+background: transparent;
+border: 1px solid #333333;
+color: #aaaaaa;
+padding: 0.4rem 1rem;
+border-radius: 4px;
+cursor: pointer;
+font-size: 0.85rem;
+transition: all 0.2s;
+}
+.filter-btn.active, .filter-btn:hover {
+background: #ffffff;
+color: #0d0d0d;
+border-color: #ffffff;
+}
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+gap: 2rem;
+align-items: start;
+}
+.card { cursor: pointer; transition: transform 0.25s ease; }
+.card:hover { transform: translateY(-4px); }
+.card.hidden { display: none; }
+.thumb-wrap {
+width: 100%;
+aspect-ratio: 16 / 9;
+background: #1a1a1a;
+overflow: hidden;
+border-radius: 4px;
+margin-bottom: 0.75rem;
+}
+.thumb-wrap.vertical { aspect-ratio: 9 / 16; max-height: 480px; }
+.thumb-wrap img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+transition: opacity 0.25s;
+}
+.card:hover .thumb-wrap img { opacity: 0.85; }
+.card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.2rem; }
+.card p { font-size: 0.85rem; color: #888888; }
 
-    /* Lightbox Modal */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.92);
-      justify-content: center;
-      align-items: center;
-      z-index: 1000;
-      padding: 1rem;
-    }
-    .modal.open { display: flex; }
-    .modal-content {
-      position: relative;
-      width: 100%;
-      max-width: 960px;
-      aspect-ratio: 16 / 9;
-      background: #000000;
-    }
-    .modal-content.vertical { max-width: 400px; aspect-ratio: 9 / 16; }
-    .modal iframe { width: 100%; height: 100%; border: none; }
-    .close-btn {
-      position: absolute;
-      top: -2.5rem;
-      right: 0;
-      color: #ffffff;
-      font-size: 1.25rem;
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
+/* Lightbox Modal */
+.modal {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.92);
+justify-content: center;
+align-items: center;
+z-index: 1000;
+padding: 1rem;
+}
+.modal.open { display: flex; }
+.modal-content {
+position: relative;
+width: 100%;
+max-width: 960px;
+aspect-ratio: 16 / 9;
+background: #000000;
+}
+.modal-content.vertical { max-width: 400px; aspect-ratio: 9 / 16; }
+.modal iframe { width: 100%; height: 100%; border: none; }
+.close-btn {
+position: absolute;
+top: -2.5rem;
+right: 0;
+color: #ffffff;
+font-size: 1.25rem;
+background: none;
+border: none;
+cursor: pointer;
+}
 
-    footer {
-      margin-top: 5rem;
-      padding-top: 2rem;
-      border-top: 1px solid #222222;
-      color: #888888;
-      font-size: 0.85rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    footer a { color: #888888; text-decoration: none; }
-    footer a:hover { color: #ffffff; }
-  </style>
+footer {
+margin-top: 5rem;
+padding-top: 2rem;
+border-top: 1px solid #222222;
+color: #888888;
+font-size: 0.85rem;
+display: flex;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 1rem;
+}
+footer a { color: #888888; text-decoration: none; }
+footer a:hover { color: #ffffff; }
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">HOTLINE VISUAL SUITES</div>
-    <nav>
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a href="mailto:241recordsinfo@gmail.com">Contact</a>
-    </nav>
-  </header>
+<header>
+<div class="logo">HOTLINE VISUAL SUITES</div>
+<nav>
+<a href="#projects">Projects</a>
+<a href="#about">About</a>
+<a href="mailto:241recordsinfo@gmail.com">Contact</a>
+</nav>
+</header>
 
-  <section id="projects">
-    <h1 class="hero-statement">Heaven On The Line. Visualize it.</h1>
+<section id="projects">
+<h1 class="hero-statement">Heaven On The Line. Visualize it.</h1>
 
-    <div class="filters">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="reels">Verticals &amp; Reels</button>
-      <button class="filter-btn" data-filter="commercial">Commercial</button>
-      <button class="filter-btn" data-filter="color">Color Grading</button>
-    </div>
+<div class="filters">
+<button class="filter-btn active" data-filter="all">All</button>
+<button class="filter-btn" data-filter="reels">Verticals &amp; Reels</button>
+<button class="filter-btn" data-filter="commercial">Commercial</button>
+<button class="filter-btn" data-filter="color">Color Grading</button>
+</div>
 
-    <div class="grid">
-      <!-- Slot 1: Your Philly Cheesesteak Vlog (16:9) -->
-      <div class="card" data-category="commercial color" data-youtube="Aplp0hVaVQs" data-vertical="false">
-        <div class="thumb-wrap">
-          <img src="" alt="Chat V Chat Philly Cheesesteak Edition" />
-        </div>
-        <h3>Chat V Chat: Philly Cheesesteak Edition (Ep 7.2)</h3>
-        <p>Direction, Cinematography, Editing</p>
-      </div>
+<div class="grid">
+<!-- Slot 1: Philly Cheesesteak Vlog (16:9) -->
+<div class="card" data-category="commercial color" data-youtube="Aplp0hVaVQs" data-vertical="false">
+<div class="thumb-wrap">
+<img src="" alt="Chat V Chat Philly Cheesesteak Edition" />
+</div>
+<h3>Chat V Chat: Philly Cheesesteak Edition (Ep 7.2)</h3>
+<p>Direction, Cinematography, Editing</p>
+</div>
 
-      <!-- Slot 2: Vertical / Reel (Replace LXb3EKWsInQ with your next 11-char YouTube ID) -->
-      <div class="card" data-category="reels color" data-youtube="LXb3EKWsInQ" data-vertical="true">
-        <div class="thumb-wrap vertical">
-          <img src="" alt="Vertical Reel I" />
-        </div>
-        <h3>Vertical Reel I</h3>
-        <p>Direction, Editing, Color</p>
-      </div>
+<!-- Slot 2: Vertical / Reel -->
+<div class="card" data-category="reels color" data-youtube="LXb3EKWsInQ" data-vertical="true">
+<div class="thumb-wrap vertical">
+<img src="" alt="Vertical Reel I" />
+</div>
+<h3>Vertical Reel I</h3>
+<p>Direction, Editing, Color</p>
+</div>
 
-      <!-- Slot 3: Horizontal Project (Replace LXb3EKWsInQ with your next 11-char YouTube ID) -->
-      <div class="card" data-category="commercial" data-youtube="LXb3EKWsInQ" data-vertical="false">
-        <div class="thumb-wrap">
-          <img src="" alt="Commercial Project II" />
-        </div>
-        <h3>Commercial Project II</h3>
-        <p>Direction, Cinematography</p>
-      </div>
+<!-- Slot 3: Horizontal Project -->
+<div class="card" data-category="commercial" data-youtube="LXb3EKWsInQ" data-vertical="false">
+<div class="thumb-wrap">
+<img src="" alt="Commercial Project II" />
+</div>
+<h3>Commercial Project II</h3>
+<p>Direction, Cinematography</p>
+</div>
 
-      <!-- Slot 4: Vertical / Reel (Replace LXb3EKWsInQ with your next 11-char YouTube ID) -->
-      <div class="card" data-category="reels" data-youtube="LXb3EKWsInQ" data-vertical="true">
-        <div class="thumb-wrap vertical">
-          <img src="" alt="Vertical Reel II" />
-        </div>
-        <h3>Vertical Reel II</h3>
-        <p>Creative Direction, Edit</p>
-      </div>
-    </div>
-  </section>
+<!-- Slot 4: Vertical / Reel -->
+<div class="card" data-category="reels" data-youtube="LXb3EKWsInQ" data-vertical="true">
+<div class="thumb-wrap vertical">
+<img src="" alt="Vertical Reel II" />
+</div>
+<h3>Vertical Reel II</h3>
+<p>Creative Direction, Edit</p>
+</div>
+</div>
+</section>
 
-  <footer id="about">
-    <span>HOTLINE VISUAL SUITES &copy; 2026</span>
-    <a href="mailto:241recordsinfo@gmail.com">241recordsinfo@gmail.com</a>
-  </footer>
+<footer id="about">
+<span>HOTLINE VISUAL SUITES &copy; 2026</span>
+<a href="mailto:241recordsinfo@gmail.com">241recordsinfo@gmail.com</a>
+</footer>
 
-  <!-- Video Popup Modal -->
-  <div class="modal" id="videoModal">
-    <div class="modal-content" id="modalBox">
-      <button class="close-btn" id="closeModal">&times; Close</button>
-      <iframe id="youtubeFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-    </div>
-  </div>
+<!-- Video Popup Modal -->
+<div class="modal" id="videoModal">
+<div class="modal-content" id="modalBox">
+<button class="close-btn" id="closeModal">&times; Close</button>
+<iframe id="youtubeFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+</div>
+</div>
 
-  <script>
-    const cards = document.querySelectorAll('.card');
-    cards.forEach(card => {
-      const id = card.dataset.youtube;
-      const img = card.querySelector('img');
-      if (id && img) {
-        img.src = `https://youtube.com{id}/hqdefault.jpg`;
-      }
-    });
+<script>
+var proto = "https:";
+var slashes = "//";
+var ytImgHost = "img.youtube" + ".com/vi/";
+var ytEmbedHost = "www.youtube" + ".com/embed/";
 
-    const buttons = document.querySelectorAll('.filter-btn');
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        cards.forEach(card => {
-          const cats = card.dataset.category.split(' ');
-          card.classList.toggle('hidden', filter !== 'all' && !cats.includes(filter));
-        });
-      });
-    });
+var cards = document.querySelectorAll(".card");
+for (var i = 0; i < cards.length; i++) {
+var id = cards[i].getAttribute("data-youtube");
+var img = cards[i].querySelector("img");
+if (id && img) {
+img.src = proto + slashes + ytImgHost + id + "/hqdefault.jpg";
+}
+}
 
-    const modal = document.getElementById('videoModal');
-    const modalBox = document.getElementById('modalBox');
-    const iframe = document.getElementById('youtubeFrame');
+var buttons = document.querySelectorAll(".filter-btn");
+for (var j = 0; j < buttons.length; j++) {
+buttons[j].addEventListener("click", function() {
+for (var k = 0; k < buttons.length; k++) {
+buttons[k].classList.remove("active");
+}
+this.classList.add("active");
+var filter = this.getAttribute("data-filter");
+for (var m = 0; m < cards.length; m++) {
+var cats = cards[m].getAttribute("data-category").split(" ");
+if (filter === "all" || cats.indexOf(filter) !== -1) {
+cards[m].classList.remove("hidden");
+} else {
+cards[m].classList.add("hidden");
+}
+}
+});
+}
 
-    cards.forEach(card => {
-      card.addEventListener('click', () => {
-        const id = card.dataset.youtube;
-        const isVert = card.dataset.vertical === 'true';
-        modalBox.classList.toggle('vertical', isVert);
-        iframe.src = `https://youtube.com{id}?autoplay=1`;
-        modal.classList.add('open');
-      });
-    });
+var modal = document.getElementById("videoModal");
+var modalBox = document.getElementById("modalBox");
+var iframe = document.getElementById("youtubeFrame");
 
-    document.getElementById('closeModal').addEventListener('click', () => {
-      modal.classList.remove('open');
-      iframe.src = '';
-    });
+for (var n = 0; n < cards.length; n++) {
+cards[n].addEventListener("click", function() {
+var id = this.getAttribute("data-youtube");
+var isVert = this.getAttribute("data-vertical") === "true";
+if (isVert) {
+modalBox.classList.add("vertical");
+} else {
+modalBox.classList.remove("vertical");
+}
+iframe.src = proto + slashes + ytEmbedHost + id + "?autoplay=1";
+modal.classList.add("open");
+});
+}
 
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        modal.classList.remove('open');
-        iframe.src = '';
-      }
-    });
-  </script>
+document.getElementById("closeModal").addEventListener("click", function() {
+modal.classList.remove("open");
+iframe.src = "";
+});
+
+modal.addEventListener("click", function(e) {
+if (e.target === modal) {
+modal.classList.remove("open");
+iframe.src = "";
+}
+});
+</script>
 </body>
 </html>
 
